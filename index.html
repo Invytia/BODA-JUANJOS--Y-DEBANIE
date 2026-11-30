@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boda de Juan José y Debanie Gabriela</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+/* FUENTES DEL CLIENTE: sube los archivos a assets/fonts/ */
+@font-face{font-family:"Amoresa";src:url("assets/fonts/Amoresa.woff2") format("woff2"),url("assets/fonts/Amoresa.otf") format("opentype"),url("assets/fonts/Amoresa.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"Perandory";src:url("assets/fonts/Perandory.woff2") format("woff2"),url("assets/fonts/Perandory.otf") format("opentype"),url("assets/fonts/Perandory.ttf") format("truetype");font-display:swap}
+:root{
+--bg:#FBF8F4;--white:#fff;--dark:#3B2F30;--text:#4A3F40;--rose:#C98F9A;--pink:#F2D4D9;--beige:#E8DCCB;
+--f-title:'Perandory','Playfair Display',serif;--f-script:'Amoresa','Great Vibes',cursive;--f-body:'Lora',serif;--f-sans:'Montserrat',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:112.5%}
+body::before{content:'';position:fixed;inset:0;z-index:-1;background:url('assets/fondo.jpg') center/cover no-repeat}
+body{background:var(--bg);color:var(--text);font-family:var(--f-body);overflow-x:hidden}
+.anim-el{opacity:0;will-change:opacity,transform}
+.fade-in-up{transform:translateY(40px);transition:opacity 1.2s cubic-bezier(.22,1,.36,1),transform 1.2s cubic-bezier(.22,1,.36,1)}
+.scale-in{transform:scale(.9);transition:opacity 1.5s cubic-bezier(.22,1,.36,1),transform 1.5s cubic-bezier(.22,1,.36,1)}
+.fade-in-left{transform:translateX(-40px);transition:opacity 1s cubic-bezier(.22,1,.36,1),transform 1s cubic-bezier(.22,1,.36,1)}
+.visible{opacity:1!important;transform:none!important}
+@keyframes pulseText{0%,100%{opacity:.5}50%{opacity:1}}
+@keyframes shineSweep{0%{background-position:200% center}100%{background-position:-200% center}}
+
+/* SOBRE */
+#envelope-screen{position:fixed;inset:0;background:radial-gradient(circle at 50% 40%,#FBEDEF,var(--pink) 70%,#E7BFC7);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 1s,visibility 1s}
+.envelope-wrapper{position:relative;width:340px;max-width:90vw;height:230px;cursor:pointer;perspective:1200px;transition:transform .4s}
+.envelope-wrapper:hover{transform:scale(1.05)}
+.envelope-body{position:absolute;inset:0;background:#fff;border-radius:4px;box-shadow:0 15px 40px rgba(120,70,80,.25);overflow:hidden}
+.envelope-front{position:absolute;inset:0;z-index:3;border-left:170px solid #F6EEE3;border-right:170px solid #F6EEE3;border-bottom:120px solid #EADFCF;border-top:110px solid transparent;pointer-events:none}
+.envelope-flap{position:absolute;top:0;left:0;width:0;height:0;border-left:170px solid transparent;border-right:170px solid transparent;border-top:130px solid #fff;transform-origin:top;transition:transform .8s cubic-bezier(.4,0,.2,1);z-index:4;filter:drop-shadow(0 4px 6px rgba(0,0,0,.1))}
+.seal{position:absolute;top:-15px;left:50%;transform:translateX(-50%);width:58px;height:58px;background:var(--rose);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--f-script);font-size:1.5rem;z-index:5;transition:opacity .3s;box-shadow:0 4px 10px rgba(0,0,0,.2)}
+.envelope-wrapper.open .envelope-flap{transform:rotateX(180deg);z-index:1;filter:none}
+.envelope-wrapper.open .seal{opacity:0}
+.envelope-text{color:var(--dark);font:500 .95rem var(--f-sans);letter-spacing:4px;margin-top:50px;text-transform:uppercase;animation:pulseText 2.5s infinite}
+
+/* AUDIO */
+#audio-btn{position:fixed;bottom:25px;right:25px;background:#fff;color:var(--dark);border:1px solid var(--rose);border-radius:50%;width:55px;height:55px;font-size:1.2rem;cursor:pointer;z-index:9000;box-shadow:0 4px 15px rgba(0,0,0,.1);transition:.3s;display:none;align-items:center;justify-content:center}
+#audio-btn:hover{transform:scale(1.1);background:var(--rose);color:#fff}
+
+/* TRÍPTICO */
+#invitation-content{visibility:hidden;opacity:0;transition:opacity 1.5s}
+.invitation-container{display:block;max-width:480px;width:100%;margin:0 auto;box-shadow:0 0 60px rgba(90,50,60,.18)}
+.column{display:flex;flex-direction:column;align-items:center;padding:50px 30px;text-align:center;position:relative;overflow:hidden;background:rgba(250,245,238,.88);box-shadow:0 15px 40px rgba(120,70,80,.07)}
+.column{border-bottom:1px solid rgba(201,143,154,.35)}
+h1,h2,h3{font-family:var(--f-title);font-weight:400;color:var(--dark);text-transform:uppercase;letter-spacing:2px}
+.divider{display:flex;align-items:center;justify-content:center;margin:25px 0;color:var(--rose);width:100%}
+.divider::before,.divider::after{content:"";height:1px;flex-grow:1;max-width:60px;background:var(--rose);margin:0 15px;opacity:.5}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--dark);color:#fff;padding:14px 28px;text-decoration:none;font:500 .9rem var(--f-sans);letter-spacing:2px;text-transform:uppercase;margin-top:15px;border:1px solid var(--dark);cursor:pointer;transition:.3s;border-radius:2px}
+.btn:hover{background:#fff;color:var(--dark)}
+.intro-text{font:500 .9rem var(--f-sans);letter-spacing:3px;text-transform:uppercase;margin-bottom:20px;color:var(--dark)}
+.names{display:flex;flex-direction:column;align-items:center;line-height:1.05;margin:5px 0 15px}
+.xnames .name{font-family:var(--f-script);font-size:clamp(3rem,5vw,3.7rem);letter-spacing:0}
+.names .amp{font-family:var(--f-title);font-size:2rem;margin:4px 0;color:var(--rose)}
+.welcome{font-size:1.05rem;line-height:1.6;margin:15px 0 25px;font-style:italic}
+.parents h4{font:600 .85rem var(--f-sans);letter-spacing:2px;color:var(--rose);margin-bottom:8px;text-transform:uppercase}
+.parents p{font-size:1rem;line-height:1.6;font-style:italic;margin-bottom:25px}
+.save-title{font:400 .95rem var(--f-sans);letter-spacing:3px;margin:30px 0 5px;color:var(--dark)}
+.save-date{font-family:var(--f-title);font-size:clamp(1.6rem,7.5vw,2.2rem);letter-spacing:1px;line-height:1.2;white-space:nowrap}
+.cal{width:100%;max-width:320px;margin:25px auto;font:.95rem var(--f-sans)}
+.cal-month{text-transform:uppercase;letter-spacing:3px;margin-bottom:15px;font-weight:500;color:var(--dark)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal-head{font-weight:600;color:var(--rose);margin-bottom:10px;font-size:.85rem;border-bottom:1px solid rgba(201,143,154,.35);padding-bottom:5px}
+.cal-grid div{padding:8px 0}
+.cal-grid .hl{background:var(--rose);color:#fff;border-radius:50%;font-weight:700;box-shadow:0 0 0 4px var(--pink)}
+.timer{width:100%;margin:30px 0;padding:25px 0;border-block:1px solid rgba(201,143,154,.45)}
+#countdown{display:flex;justify-content:space-evenly;gap:10px;font-family:var(--f-sans)}
+#countdown span{display:flex;flex-direction:column;font-size:.8rem;letter-spacing:2px;align-items:center}
+#countdown b{font:400 2.3rem var(--f-title);color:var(--dark);margin-bottom:5px}
+.venue{width:100%;margin-bottom:30px;background:#fff;padding:30px 20px;box-shadow:0 5px 15px rgba(0,0,0,.03);border:1px solid rgba(201,143,154,.25);transition:.4s}
+.venue:hover{transform:translateY(-5px);box-shadow:0 10px 25px rgba(0,0,0,.08)}
+.venue i.ic{font-size:2rem;color:var(--rose);margin-bottom:15px}
+.v-type{font:600 .85rem var(--f-sans);letter-spacing:3px;color:var(--rose);margin-bottom:5px}
+.v-name{letter-spacing:1px;font-size:1.65rem;margin-bottom:10px}
+.v-time{font:500 1.3rem var(--f-sans);margin-bottom:20px}
+.map{width:100%;height:200px;overflow:hidden;margin-bottom:20px;border:1px solid #EAEAEA}
+.map iframe{width:100%;height:100%;border:0}
+.timeline{width:100%;padding:10px;position:relative;text-align:left;margin-bottom:40px}
+.timeline::before{content:'';position:absolute;left:24px;top:10px;bottom:10px;width:1px;background:rgba(201,143,154,.5)}
+.t-item{display:flex;align-items:flex-start;margin-bottom:35px;position:relative}
+.t-icon{width:30px;height:30px;background:#fff;color:var(--rose);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.95rem;margin-right:20px;box-shadow:0 0 0 6px #FAF5EE;border:1px solid var(--rose);flex-shrink:0}
+.t-time{font:600 .95rem var(--f-sans);color:var(--rose);letter-spacing:1px}
+.t-event{font:1.55rem var(--f-title);color:var(--dark);margin-top:2px}
+.dress{background:linear-gradient(135deg,#3B2F30,#4D3B3D 30%,#2C2223 55%,#463538 80%,#2A2021);color:#fff;width:calc(100% + 60px);margin:-50px -30px 40px;padding:60px 30px;box-shadow:inset 0 0 50px rgba(0,0,0,.6),0 15px 30px rgba(0,0,0,.15)}
+.dress .t{font:500 .9rem var(--f-sans);letter-spacing:4px;margin-bottom:15px;color:var(--pink)}
+.dress h2{font-size:2.7rem;line-height:1.1;margin-bottom:12px}
+.sw{display:flex;gap:30px;justify-content:center;margin:25px 0 8px}
+.sw figure{font:.85rem var(--f-sans);letter-spacing:2px;color:var(--pink);text-transform:uppercase}
+.sw i{display:block;width:64px;height:64px;border-radius:50%;margin:0 auto 8px;position:relative}
+.sw i::after{content:"";position:absolute;left:50%;top:-6px;bottom:-6px;width:2px;background:#E0707B;transform:rotate(45deg)}
+.qr{width:150px;height:150px;margin:25px 0;border:2px solid var(--rose);padding:5px;background:#fff}
+.form-box{width:100%;background:#fff;padding:40px 30px;border:1px solid rgba(201,143,154,.35);box-shadow:0 10px 30px rgba(0,0,0,.03)}
+.rsvp-sub{font:400 .85rem var(--f-sans);letter-spacing:3px;color:var(--rose);margin-bottom:30px;text-transform:uppercase}
+.fg{margin-bottom:25px;text-align:left}
+.fg label{display:block;font:500 .85rem var(--f-sans);color:var(--dark);margin-bottom:8px;letter-spacing:2px;text-transform:uppercase}
+.fg input[type=text],.fg select,.fg textarea{width:100%;padding:10px 0;background:transparent;border:none;border-bottom:1px solid #DDD;font:1rem var(--f-body);color:var(--text);outline:none;transition:.3s}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-bottom-color:var(--rose)}
+#paseSection{display:none;padding-bottom:20px;border-bottom:1px dashed rgba(201,143,154,.6);margin-bottom:25px}
+.btn-wa{width:100%;background:var(--dark);color:#fff;border:none;font:500 .95rem var(--f-sans);padding:15px;letter-spacing:2px;display:flex;justify-content:center;align-items:center;gap:10px;cursor:pointer;transition:.3s;text-transform:uppercase}
+.btn-wa:hover{background:var(--rose)}
+.deadline{font:.8rem var(--f-sans);text-align:center;margin-top:25px;letter-spacing:2px}
+.radios{display:flex;gap:20px}
+.radios label{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:.95rem;text-transform:none;letter-spacing:0;margin:0}
+.radios input{accent-color:var(--rose)}
+.clickable-photo{width:100%;height:auto;object-fit:cover;cursor:zoom-in;border:1px solid rgba(201,143,154,.3);box-shadow:0 5px 15px rgba(0,0,0,.05);transition:.3s}
+.clickable-photo:hover{transform:scale(1.02)}
+.pm{margin:25px 0}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:30px 0;width:100%}
+#lightbox{position:fixed;inset:0;background:rgba(30,20,22,.95);z-index:10000;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .3s}
+#lightbox.active{opacity:1;visibility:visible}
+#lightbox img{max-width:95%;max-height:90vh;box-shadow:0 5px 30px rgba(0,0,0,.5)}
+.lb-close{position:absolute;top:25px;right:25px;color:#fff;font-size:2.5rem;cursor:pointer;background:none;border:none}
+.footer{width:100%;text-align:center;padding:40px 20px;border-top:1px solid rgba(201,143,154,.35);margin-top:40px}
+.footer p{font:500 .7rem var(--f-sans);letter-spacing:5px;color:var(--dark)}
+h2:not(.nosh){background:linear-gradient(110deg,var(--dark) 35%,var(--rose) 50%,var(--dark) 65%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shineSweep 5s linear infinite}
+.save-date{background:linear-gradient(110deg,var(--dark) 35%,var(--rose) 50%,var(--dark) 65%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shineSweep 5s linear infinite}
+.dress h2{background:linear-gradient(110deg,#fff 35%,var(--pink) 50%,#fff 65%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:70px 22px 90px;overflow:hidden;text-align:center;background:linear-gradient(rgba(251,248,244,.62),rgba(251,248,244,.4) 50%,rgba(242,212,217,.7))}
+.arch{position:relative;z-index:1;width:100%;max-width:480px;padding:0 6px}
+.h-kicker{font:500 1.05rem var(--f-sans);letter-spacing:.4em;text-transform:uppercase;color:var(--dark);margin-bottom:18px}
+.h-names{font-family:var(--f-title);font-weight:400;text-transform:uppercase;letter-spacing:.08em;color:var(--dark);line-height:1.15}
+.h-names span{display:block;font-size:clamp(2.2rem,10.5vw,3.6rem);padding:.06em 0}
+.h-names em{display:flex;align-items:center;justify-content:center;gap:16px;font:normal 2.4rem var(--f-title);color:var(--rose);margin:2px 0}
+.h-names em::before,.h-names em::after{content:"";width:60px;height:1px;background:var(--rose);opacity:.6}
+.h-when{margin-top:30px;padding:22px 0;border-block:1px solid rgba(201,143,154,.75)}
+.h-date{font:clamp(1.5rem,7vw,2.1rem) var(--f-title);letter-spacing:.1em;color:var(--dark);white-space:nowrap}
+.h-sub{font:500 1.05rem var(--f-sans);letter-spacing:.3em;color:var(--dark);margin-top:8px}
+.h-tag{font-style:italic;font-size:1.2rem;margin-top:22px}
+.scroll{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font:.9rem var(--f-sans);letter-spacing:.3em;color:var(--dark);animation:pulseText 2.5s infinite}
+</style>
+</head>
+<body>
+
+<audio id="bg-audio" loop><source src="assets/song.mp3" type="audio/mpeg"></audio>
+
+<div id="envelope-screen">
+  <div class="envelope-wrapper" onclick="openInvitation()">
+    <div class="envelope-front"></div>
+    <div class="envelope-flap"><div class="seal">J&amp;D</div></div>
+    <div class="envelope-body"></div>
+  </div>
+  <div class="envelope-text">Toca para abrir</div>
+</div>
+
+<button id="audio-btn" onclick="toggleAudio()" aria-label="Música"><i class="fa-solid fa-music" id="audio-icon"></i></button>
+
+<div id="invitation-content">
+<header class="hero">
+  <div class="arch">
+    <p class="h-kicker">Nuestra boda</p>
+    <h1 class="h-names"><span>Juan José</span><em>&amp;</em><span>Debanie<br>Gabriela</span></h1>
+    <div class="h-when"><p class="h-date">30 · 04 · 2027</p>
+    <p class="h-sub">VIERNES</p></div>
+    <p class="h-tag">Acompáñanos a celebrar nuestro amor</p>
+  </div>
+  <div class="scroll">DESLIZA ↓</div>
+</header>
+
+<div class="invitation-container">
+
+<!-- ============ COLUMNA 1 ============ -->
+<div class="column">
+  <p class="anim-el fade-in-up" style="font:3.2rem/1.3 var(--f-script);color:var(--rose);margin-bottom:10px">Te invitamos</p>
+
+  <p class="welcome anim-el fade-in-up">"Con mucha ilusión queremos compartir contigo uno de los días más importantes de nuestras vidas. Después de tantos momentos compartidos, ha llegado el momento de celebrar nuestro amor y comenzar un nuevo capítulo juntos.<br><br>Será un honor contar con tu presencia y celebrar este día tan especial a nuestro lado."</p>
+
+  <div class="parents anim-el fade-in-up" style="width:100%;margin:30px 0 0">
+    <p style="font:2.9rem/1.3 var(--f-script);color:var(--rose);margin-bottom:25px">Con la bendición de nuestros padres</p>
+    <h4>Padres de la Novia</h4>
+    <p>Víctor Flores Castillo<br>Daira Gabriela Rios Rodríguez</p>
+    <h4>Padres del Novio</h4>
+    <p>Edy Raúl González Garza<br>Lilia Mijares Jasso</p>
+  </div>
+
+  <div class="divider anim-el fade-in-up"><i class="fa-solid fa-heart" style="font-size:.8rem"></i></div>
+
+  <div class="anim-el fade-in-up">
+    <p class="save-title">RESERVA LA FECHA</p>
+    <div class="save-date">30 &bull; 04 &bull; 2027</div>
+    <p class="intro-text" style="margin-top:6px">VIERNES</p>
+  </div>
+
+  <div class="cal anim-el fade-in-up">
+    <div class="cal-month">Abril 2027</div>
+    <div class="cal-grid cal-head"><div>DOM</div><div>LUN</div><div>MAR</div><div>MIE</div><div>JUE</div><div>VIE</div><div>SAB</div></div>
+    <div class="cal-grid" id="calGrid"></div>
+  </div>
+
+  <div class="timer anim-el fade-in-up">
+    <p style="font:1.9rem var(--f-script);margin-bottom:15px;color:var(--rose)">Faltan</p>
+    <div id="countdown">
+      <span><b id="dias">00</b> DÍAS</span><span><b id="horas">00</b> HRS</span>
+      <span><b id="minutos">00</b> MIN</span><span><b id="segundos">00</b> SEG</span>
+    </div>
+  </div>
+  <button onclick="downloadICS()" class="btn anim-el fade-in-up" style="width:100%"><i class="fa-regular fa-calendar-plus"></i> AGREGAR AL CALENDARIO</button>
+</div>
+
+<!-- ============ COLUMNA 2 ============ -->
+<div class="column">
+  <h2 class="anim-el fade-in-up" style="font-size:2.5rem">UBICACIONES</h2>
+  <div class="divider anim-el fade-in-up"><i class="fa-solid fa-map-location-dot" style="font-size:.9rem"></i></div>
+
+  <div class="venue anim-el fade-in-up">
+    <i class="fa-solid fa-church ic"></i>
+    <p class="v-type">CEREMONIA RELIGIOSA</p>
+    <h3 class="v-name">Parroquia Nuestra Señora de Guadalupe</h3>
+    <p class="v-time">4:30 P.M.</p>
+    <div class="map"><iframe loading="lazy" allowfullscreen title="Mapa de la ceremonia" src="https://www.google.com/maps?q=Parroquia+Nuestra+Se%C3%B1ora+de+Guadalupe&output=embed"></iframe></div>
+    <a href="https://maps.app.goo.gl/sDAUHDw8P6DKqP8o7?g_st=ic" target="_blank" rel="noopener" class="btn" style="width:100%"><i class="fa-solid fa-location-dot"></i> UBICACIÓN EXACTA</a>
+  </div>
+
+  <div class="venue anim-el fade-in-up">
+    <i class="fa-solid fa-champagne-glasses ic"></i>
+    <p class="v-type">RECEPCIÓN</p>
+    <h3 class="v-name">Casino San Jorge</h3>
+    <p class="v-time">8:00 P.M.</p>
+    <div class="map"><iframe loading="lazy" allowfullscreen title="Mapa de la recepción" src="https://www.google.com/maps?q=Casino+San+Jorge&output=embed"></iframe></div>
+    <a href="https://maps.app.goo.gl/xuZ6Qjc3JznsrqN98?g_st=ic" target="_blank" rel="noopener" class="btn" style="width:100%"><i class="fa-solid fa-location-dot"></i> UBICACIÓN EXACTA</a>
+  </div>
+
+  <h2 class="anim-el fade-in-up" style="font-size:2.5rem;margin-top:20px">ITINERARIO</h2>
+  <div class="divider anim-el fade-in-up"><i class="fa-regular fa-clock" style="font-size:.9rem"></i></div>
+  <div class="timeline">
+    <div class="t-item anim-el fade-in-left"><div class="t-icon"><i class="fa-solid fa-church"></i></div><div><div class="t-time">16:30 HRS</div><div class="t-event">Ceremonia Religiosa</div></div></div>
+    <div class="t-item anim-el fade-in-left" style="transition-delay:.15s"><div class="t-icon"><i class="fa-solid fa-champagne-glasses"></i></div><div><div class="t-time">20:00 HRS</div><div class="t-event">Recepción</div></div></div>
+  </div>
+
+  <h2 class="anim-el fade-in-up" style="font-size:2.5rem;margin-top:40px">NUESTRA PLAYLIST</h2>
+  <div class="divider anim-el fade-in-up"><i class="fa-brands fa-spotify" style="font-size:.9rem"></i></div>
+  <p class="anim-el fade-in-up" style="font-size:.95rem;margin-bottom:20px">Agrega las canciones que quieres bailar con nosotros.</p>
+  <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/playlist/0PDBwmTJD0h3XdDKokm94y?utm_source=generator&si=1d66703a14a74c47" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Playlist de Spotify"></iframe>
+  <a href="https://open.spotify.com/playlist/0PDBwmTJD0h3XdDKokm94y?si=5609a6c35a554a65&pt=311c27f7c3dd8563ce2298d2815d1592" target="_blank" rel="noopener" class="btn" style="width:100%"><i class="fa-solid fa-plus"></i> SUBIR MIS CANCIONES</a>
+</div>
+
+<!-- ============ COLUMNA 3 ============ -->
+<div class="column">
+  <div class="dress anim-el scale-in">
+    <p class="t">CÓDIGO DE VESTIMENTA</p>
+    <h2 class="nosh">Colores<br>reservados</h2>
+    <p style="font-size:.95rem;font-style:italic;line-height:1.6;opacity:.92">Para que los novios luzcan como protagonistas, te pedimos evitar colores claros como el beige y el blanco.</p>
+    <div class="sw">
+      <figure><i style="background:#fff"></i>Blanco</figure>
+      <figure><i style="background:var(--beige)"></i>Beige</figure>
+    </div>
+  </div>
+
+  <h2 class="anim-el fade-in-up" style="font-size:2.5rem">MESA DE REGALOS</h2>
+  <div class="divider anim-el fade-in-up"><i class="fa-solid fa-gift" style="font-size:.9rem"></i></div>
+  <p class="anim-el fade-in-up" style="font-size:.95rem;line-height:1.6;margin-bottom:25px">El mejor regalo es tu presencia, pero si deseas tener un detalle adicional con nosotros:</p>
+  <div class="btn anim-el fade-in-up" style="width:100%;border:1px solid var(--rose);background:transparent;color:var(--dark);cursor:default;padding:18px;margin:0 0 20px"><i class="fa-regular fa-envelope"></i> Lluvia de Sobres en el evento</div>
+
+  <h2 class="anim-el fade-in-up" style="font-size:2.5rem;margin-top:40px">GALERÍA EN VIVO</h2>
+  <div class="divider anim-el fade-in-up"><i class="fa-solid fa-camera-retro" style="font-size:.9rem"></i></div>
+  <p class="anim-el fade-in-up" style="font-size:.95rem;line-height:1.6">¡Queremos ver la boda a través de tus ojos! Escanea para compartir tus fotos y videos.</p>
+  <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://drive.google.com/drive/folders/1AHVS8-CBb0-4KEAfO_Y96to8U8P3PusU?usp=sharing" alt="QR Galería" class="qr anim-el scale-in">
+  <a href="https://drive.google.com/drive/folders/1AHVS8-CBb0-4KEAfO_Y96to8U8P3PusU?usp=sharing" target="_blank" rel="noopener" class="btn anim-el fade-in-up" style="width:100%"><i class="fa-brands fa-google-drive"></i> SUBIR MIS FOTOS</a>
+
+  <div class="form-box anim-el fade-in-up" style="margin-top:50px">
+    <h2 style="font-size:2.5rem;margin-bottom:5px">R.S.V.P.</h2>
+    <p class="rsvp-sub">Confirmación de Asistencia</p>
+    <div id="paseSection">
+      <p style="font:.85rem var(--f-sans);letter-spacing:2px;color:var(--rose);text-transform:uppercase">Pase Personal</p>
+      <h3 id="guestName" style="font-size:1.5rem;margin:5px 0">Invitado</h3>
+      <p>Lugares reservados: <b id="guestPases" style="color:var(--rose);font-size:1.4rem"></b></p>
+      <p style="font-size:.95rem;line-height:1.5;margin-top:15px;font-style:italic">Los lugares han sido reservados especialmente para cada invitado.<br><span style="font-size:.85rem">(Los boletos son únicos e intransferibles, gracias por su comprensión)</span></p>
+    </div>
+    <form id="rsvpForm" onsubmit="return false">
+      <div id="genericInputs">
+        <div class="fg"><label>Nombre del Titular:</label><input type="text" id="rsvpNombre" placeholder="Escribe tu nombre completo"></div>
+        <div class="fg"><label>Respuesta:</label>
+          <select id="rsvpAsistencia"><option value="">Selecciona una opción</option><option value="¡Sí, asistiré con gusto!">¡Sí, asistiré con gusto!</option><option value="Lamentablemente no podré asistir">Lamento no poder acompañarlos</option></select></div>
+      </div>
+      <div id="guestList" style="text-align:left"></div>
+      <button type="button" onclick="sendRSVP()" class="btn-wa" style="margin-top:25px"><i class="fa-brands fa-whatsapp" style="font-size:1.2rem"></i> CONFIRMAR VÍA WHATSAPP</button>
+      <p class="deadline">CONFIRMAR ANTES DEL 15 DE MARZO</p>
+    </form>
+  </div>
+
+  <div class="form-box anim-el fade-in-up" style="margin-top:30px">
+    <p style="font:3rem/1.3 var(--f-script);color:var(--rose);margin-bottom:10px">Buenos Deseos</p>
+    <p style="font-size:.9rem;margin-bottom:25px">Nos encantaría atesorar tus palabras. Déjanos un mensaje para recordar este día por siempre.</p>
+    <div class="fg"><textarea id="wishesText" rows="3" placeholder="Con cariño para Juan José y Debanie Gabriela..."></textarea></div>
+    <button type="button" onclick="sendWishes()" class="btn" style="width:100%;padding:15px"><i class="fa-solid fa-paper-plane"></i> ENVIAR MENSAJE</button>
+  </div>
+</div>
+
+</div>
+</div>
+
+<footer class="footer"><p>INVYTIA VIP DESIGN</p></footer>
+
+<script>
+const telefonoWhatsApp = "52XXXXXXXXXX"; // ← número de la clienta con lada (sin + ni espacios)
+const $ = id => document.getElementById(id);
+const audio = $('bg-audio'), icon = $('audio-icon');
+let opened = false;
+
+function openInvitation(){
+  if(opened) return; opened = true;
+  document.querySelector('.envelope-wrapper').classList.add('open');
+  audio.play().then(()=>{icon.className='fa-solid fa-pause'}).catch(()=>{});
+  setTimeout(()=>{
+    $('envelope-screen').style.opacity='0';
+    const c=$('invitation-content'); c.style.visibility='visible'; c.style.opacity='1';
+    $('audio-btn').style.display='flex';
+    setTimeout(()=>{$('envelope-screen').style.display='none'},1000);
+  },900);
+}
+function toggleAudio(){
+  if(audio.paused){audio.play();icon.className='fa-solid fa-pause'}
+  else{audio.pause();icon.className='fa-solid fa-music'}
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+  // Animaciones al hacer scroll
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.15});
+  document.querySelectorAll('.anim-el').forEach(el=>io.observe(el));
+
+  // Calendario: abril 2027 (el día 1 cae en jueves)
+  let h=''; for(let i=0;i<4;i++) h+='<div></div>';
+  for(let d=1;d<=30;d++) h+=`<div${d===30?' class="hl"':''}>${d}</div>`;
+  $('calGrid').innerHTML=h;
+
+  // Pase personalizado: ?invitado=Nombre&pases=2&nombres=Ana,Luis
+  const q=new URLSearchParams(location.search);
+  const inv=q.get('invitado'), pases=q.get('pases')||q.get('p');
+  const nombres=(q.get('nombres')||'').split(',').map(n=>n.trim()).filter(Boolean);
+  if(pases||inv){$('paseSection').style.display='block';$('guestName').textContent=inv||'Pase Especial';$('guestPases').textContent=pases||''}
+  if(nombres.length){
+    $('guestList').innerHTML='<label style="font:500 .85rem var(--f-sans);letter-spacing:2px;display:block;margin-bottom:15px">SELECCIONA QUIÉNES ASISTEN:</label>'+
+      nombres.map((n,i)=>`<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:15px;padding-bottom:15px;border-bottom:1px solid #DDD"><span class="gname" style="flex:1;min-width:120px">${n}</span><div class="radios"><label><input type="radio" name="as_${i}" value="Sí"> Sí</label><label><input type="radio" name="as_${i}" value="No"> No</label></div></div>`).join('');
+    $('genericInputs').style.display='none';
+  }
+
+  // Cuenta regresiva (30 abril 2027, 4:30 p.m. hora del centro de México)
+  const meta=new Date("2027-04-30T16:30:00-06:00").getTime();
+  const p2=n=>n<10?'0'+n:n;
+  const t=setInterval(()=>{
+    const dist=meta-Date.now();
+    if(dist<0){clearInterval(t);$('countdown').innerHTML="<span style='font:1.9rem var(--f-title);width:100%;text-align:center;color:var(--dark)'>¡HOY ES EL GRAN DÍA!</span>";return}
+    $('dias').textContent=p2(Math.floor(dist/864e5));
+    $('horas').textContent=p2(Math.floor(dist%864e5/36e5));
+    $('minutos').textContent=p2(Math.floor(dist%36e5/6e4));
+    $('segundos').textContent=p2(Math.floor(dist%6e4/1e3));
+  },1000);
+});
+
+function sendRSVP(){
+  let msg='';
+  const spans=document.querySelectorAll('#guestList .gname');
+  if(spans.length){
+    const si=[],no=[];let ok=true;
+    spans.forEach((s,i)=>{const o=document.querySelector(`input[name="as_${i}"]:checked`);if(!o)ok=false;else(o.value==='Sí'?si:no).push(s.textContent)});
+    if(!ok){alert("Por favor, selecciona si asiste o no cada persona de la lista.");return}
+    msg=`¡Hola! Somos la familia / acompañantes de *${$('guestName').textContent}* y aquí está nuestra confirmación:\n\n`;
+    if(si.length) msg+=`✅ *Asistirán con gusto:*\n- ${si.join('\n- ')}\n\n`;
+    if(no.length) msg+=`❌ *Lamentablemente no podrán asistir:*\n- ${no.join('\n- ')}\n\n`;
+  }else{
+    const n=$('rsvpNombre').value.trim(),a=$('rsvpAsistencia').value;
+    if(!n||!a){alert("Por favor, completa tu nombre y estado de asistencia.");return}
+    msg=`Hola, soy *${n}*.\n\nQuiero confirmar mi respuesta a la boda de Juan José y Debanie Gabriela: *${a}*\n\n`;
+  }
+  window.open(`https://wa.me/${telefonoWhatsApp}?text=${encodeURIComponent(msg)}`,'_blank');
+}
+function sendWishes(){
+  const w=$('wishesText').value.trim();
+  if(!w){alert("Por favor, escribe un mensaje primero.");return}
+  window.open(`https://wa.me/${telefonoWhatsApp}?text=${encodeURIComponent('¡Hola Juan José y Debanie Gabriela! Les dejo este mensaje para su libro de firmas:\n\n"'+w+'"')}`,'_blank');
+}
+function downloadICS(){
+  const c=`BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//Boda Juan Jose y Debanie Gabriela//ES\nBEGIN:VEVENT\nDTSTART:20270430T223000Z\nDTEND:20270501T080000Z\nSUMMARY:Boda de Juan José y Debanie Gabriela\nLOCATION:Parroquia Nuestra Señora de Guadalupe\nDESCRIPTION:Ceremonia 4:30 PM. Recepción a las 8:00 PM en Casino San Jorge.\nEND:VEVENT\nEND:VCALENDAR`;
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([c],{type:'text/calendar;charset=utf-8'}));
+  a.download='Boda_Juan_Jose_y_Debanie_Gabriela.ics';
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+}
+</script>
+</body>
+</html>
