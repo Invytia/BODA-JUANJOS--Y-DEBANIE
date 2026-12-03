@@ -89,9 +89,6 @@ h1,h2,h3{font-family:var(--f-title);font-weight:400;color:var(--dark);text-trans
 .dress{background:linear-gradient(135deg,#3B2F30,#4D3B3D 30%,#2C2223 55%,#463538 80%,#2A2021);color:#fff;width:calc(100% + 60px);margin:-50px -30px 40px;padding:60px 30px;box-shadow:inset 0 0 50px rgba(0,0,0,.6),0 15px 30px rgba(0,0,0,.15)}
 .dress .t{font:500 .9rem var(--f-sans);letter-spacing:4px;margin-bottom:15px;color:var(--pink)}
 .dress h2{font-size:2.7rem;line-height:1.1;margin-bottom:12px}
-.sw{display:flex;gap:30px;justify-content:center;margin:25px 0 8px}
-.sw figure{font:.85rem var(--f-sans);letter-spacing:2px;color:var(--pink);text-transform:uppercase}
-.sw i{display:block;width:64px;height:64px;border-radius:50%;margin:0 auto 8px;position:relative}
 .sw i::after{content:"";position:absolute;left:50%;top:-6px;bottom:-6px;width:2px;background:#E0707B;transform:rotate(45deg)}
 .qr{width:150px;height:150px;margin:25px 0;border:2px solid var(--rose);padding:5px;background:#fff}
 .form-box{width:100%;background:#fff;padding:40px 30px;border:1px solid rgba(201,143,154,.35);box-shadow:0 10px 30px rgba(0,0,0,.03)}
@@ -123,23 +120,49 @@ h2:not(.nosh){background:linear-gradient(110deg,var(--dark) 35%,var(--rose) 50%,
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 
 /* HERO */
-.hero{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:70px 22px 90px;overflow:hidden;text-align:center;background:linear-gradient(rgba(251,248,244,.62),rgba(251,248,244,.4) 50%,rgba(242,212,217,.7))}
-.arch{position:relative;z-index:1;width:100%;max-width:480px;padding:0 6px}
-.h-kicker{font:500 1.05rem var(--f-sans);letter-spacing:.4em;text-transform:uppercase;color:var(--dark);margin-bottom:18px}
-.h-names{font-family:var(--f-title);font-weight:400;text-transform:uppercase;letter-spacing:.08em;color:var(--dark);line-height:1.15}
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:70px 22px 90px;overflow:hidden;text-align:center;background:linear-gradient(rgba(30,20,22,.38),rgba(30,20,22,.22) 45%,rgba(30,20,22,.7)),url('assets/1.jpg') center/cover no-repeat}
+.arch{position:relative;z-index:1;width:100%;max-width:480px;padding:0 6px;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.h-kicker{font:500 1.05rem var(--f-sans);letter-spacing:.4em;text-transform:uppercase;color:#fff;margin-bottom:18px}
+.h-names{font-family:var(--f-title);font-weight:400;text-transform:uppercase;letter-spacing:.08em;color:#fff;line-height:1.15}
 .h-names span{display:block;font-size:clamp(2.2rem,10.5vw,3.6rem);padding:.06em 0}
-.h-names em{display:flex;align-items:center;justify-content:center;gap:16px;font:normal 2.4rem var(--f-title);color:var(--rose);margin:2px 0}
-.h-names em::before,.h-names em::after{content:"";width:60px;height:1px;background:var(--rose);opacity:.6}
-.h-when{margin-top:30px;padding:22px 0;border-block:1px solid rgba(201,143,154,.75)}
-.h-date{font:clamp(1.5rem,7vw,2.1rem) var(--f-title);letter-spacing:.1em;color:var(--dark);white-space:nowrap}
-.h-sub{font:500 1.05rem var(--f-sans);letter-spacing:.3em;color:var(--dark);margin-top:8px}
+.h-names em{display:flex;align-items:center;justify-content:center;gap:16px;font:normal 2.4rem var(--f-title);color:var(--pink);margin:2px 0}
+.h-names em::before,.h-names em::after{content:"";width:60px;height:1px;background:var(--pink);opacity:.8}
+.h-when{margin-top:30px;padding:22px 0;border-block:1px solid rgba(242,212,217,.75)}
+.h-date{font:clamp(1.5rem,7vw,2.1rem) var(--f-title);letter-spacing:.1em;color:#fff;white-space:nowrap}
+.h-sub{font:500 1.05rem var(--f-sans);letter-spacing:.3em;color:#fff;margin-top:8px}
 .h-tag{font-style:italic;font-size:1.2rem;margin-top:22px}
-.scroll{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font:.9rem var(--f-sans);letter-spacing:.3em;color:var(--dark);animation:pulseText 2.5s infinite}
+.scroll{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font:.9rem var(--f-sans);letter-spacing:.3em;color:#fff;animation:pulseText 2.5s infinite}
+
+/* PANTALLA DE ENTRADA (foto) */
+#entry-screen{position:fixed;inset:0;z-index:10001;display:flex;align-items:center;justify-content:center;padding:60px 22px;text-align:center;background:linear-gradient(rgba(30,20,22,.4),rgba(30,20,22,.2) 45%,rgba(30,20,22,.72)),url('assets/entrada.jpg') center/cover no-repeat #3B2F30;cursor:pointer;transition:opacity 1s,visibility 1s}
+#entry-screen.hide{opacity:0;visibility:hidden}
+.btn-entry{margin-top:38px;display:inline-flex;align-items:center;gap:10px;padding:15px 34px;background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.8);color:#fff;font:500 .9rem var(--f-sans);letter-spacing:.25em;white-space:nowrap;text-transform:uppercase;cursor:pointer;border-radius:40px;transition:.3s;animation:pulseText 2.5s infinite}
+.btn-entry:hover{background:#fff;color:var(--dark);animation:none}
+
+/* FOTOS: a todo lo ancho, completas, sin marco */
+.photo{display:block;width:calc(100% + 60px);max-width:none;height:auto;margin:40px -30px;cursor:zoom-in}
+.photo.top{margin-top:-50px}
+.photo.end{margin-bottom:-50px}
+
+/* COLORES RESERVADOS */
+.sw{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:28px 0 8px}
+.sw figure{font:.75rem var(--f-sans);letter-spacing:1.5px;color:#fff;text-transform:uppercase;line-height:1.4}
+.sw figure small{display:block;font-size:.68rem;color:var(--pink);letter-spacing:2px;margin-top:2px}
+.sw i{display:block;width:54px;height:54px;border-radius:50%;margin:0 auto 10px;position:relative;border:1px solid rgba(255,255,255,.35)}
 </style>
 </head>
 <body>
 
 <audio id="bg-audio" loop><source src="assets/song.mp3" type="audio/mpeg"></audio>
+
+<div id="entry-screen" onclick="showEnvelope()">
+  <div class="arch">
+    <p class="h-kicker">Nuestra boda</p>
+    <h1 class="h-names"><span>Juan José</span><em>&amp;</em><span>Debanie<br>Gabriela</span></h1>
+    <div class="h-when"><p class="h-date">30 · 04 · 2027</p></div>
+    <button type="button" class="btn-entry">Mostrar invitación</button>
+  </div>
+</div>
 
 <div id="envelope-screen">
   <div class="envelope-wrapper" onclick="openInvitation()">
@@ -172,13 +195,17 @@ h2:not(.nosh){background:linear-gradient(110deg,var(--dark) 35%,var(--rose) 50%,
 
   <p class="welcome anim-el fade-in-up">"Con mucha ilusión queremos compartir contigo uno de los días más importantes de nuestras vidas. Después de tantos momentos compartidos, ha llegado el momento de celebrar nuestro amor y comenzar un nuevo capítulo juntos.<br><br>Será un honor contar con tu presencia y celebrar este día tan especial a nuestro lado."</p>
 
-  <div class="parents anim-el fade-in-up" style="width:100%;margin:30px 0 0">
+  <img src="assets/2.jpg" alt="Juan José y Debanie Gabriela" class="photo anim-el fade-in-up" loading="lazy">
+
+  <div class="parents anim-el fade-in-up" style="width:100%;margin:10px 0 0">
     <p style="font:2.9rem/1.3 var(--f-script);color:var(--rose);margin-bottom:25px">Con la bendición de nuestros padres</p>
     <h4>Padres de la Novia</h4>
     <p>Víctor Flores Castillo<br>Daira Gabriela Rios Rodríguez</p>
     <h4>Padres del Novio</h4>
     <p>Edy Raúl González Garza<br>Lilia Mijares Jasso</p>
   </div>
+
+  <img src="assets/3.jpg" alt="Juan José y Debanie Gabriela" class="photo anim-el fade-in-up" loading="lazy" style="margin-top:10px">
 
   <div class="divider anim-el fade-in-up"><i class="fa-solid fa-heart" style="font-size:.8rem"></i></div>
 
@@ -206,6 +233,7 @@ h2:not(.nosh){background:linear-gradient(110deg,var(--dark) 35%,var(--rose) 50%,
 
 <!-- ============ COLUMNA 2 ============ -->
 <div class="column">
+  <img src="assets/4.jpg" alt="Juan José y Debanie Gabriela" class="photo top anim-el fade-in-up" loading="lazy">
   <h2 class="anim-el fade-in-up" style="font-size:2.5rem">UBICACIONES</h2>
   <div class="divider anim-el fade-in-up"><i class="fa-solid fa-map-location-dot" style="font-size:.9rem"></i></div>
 
@@ -234,7 +262,9 @@ h2:not(.nosh){background:linear-gradient(110deg,var(--dark) 35%,var(--rose) 50%,
     <div class="t-item anim-el fade-in-left" style="transition-delay:.15s"><div class="t-icon"><i class="fa-solid fa-champagne-glasses"></i></div><div><div class="t-time">20:00 HRS</div><div class="t-event">Recepción</div></div></div>
   </div>
 
-  <h2 class="anim-el fade-in-up" style="font-size:2.5rem;margin-top:40px">NUESTRA PLAYLIST</h2>
+  <img src="assets/5.jpg" alt="Juan José y Debanie Gabriela" class="photo anim-el fade-in-up" loading="lazy" style="margin-top:0">
+
+  <h2 class="anim-el fade-in-up" style="font-size:2.5rem;margin-top:10px">NUESTRA PLAYLIST</h2>
   <div class="divider anim-el fade-in-up"><i class="fa-brands fa-spotify" style="font-size:.9rem"></i></div>
   <p class="anim-el fade-in-up" style="font-size:.95rem;margin-bottom:20px">Agrega las canciones que quieres bailar con nosotros.</p>
   <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/playlist/0PDBwmTJD0h3XdDKokm94y?utm_source=generator&si=1d66703a14a74c47" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Playlist de Spotify"></iframe>
@@ -246,12 +276,17 @@ h2:not(.nosh){background:linear-gradient(110deg,var(--dark) 35%,var(--rose) 50%,
   <div class="dress anim-el scale-in">
     <p class="t">CÓDIGO DE VESTIMENTA</p>
     <h2 class="nosh">Colores<br>reservados</h2>
-    <p style="font-size:.95rem;font-style:italic;line-height:1.6;opacity:.92">Para que los novios luzcan como protagonistas, te pedimos evitar colores claros como el beige y el blanco.</p>
+    <p style="font-size:.95rem;font-style:italic;line-height:1.6;opacity:.92">Estos colores están reservados para los novios y su cortejo. Te pedimos amablemente evitarlos en tu atuendo.</p>
     <div class="sw">
-      <figure><i style="background:#fff"></i>Blanco</figure>
-      <figure><i style="background:var(--beige)"></i>Beige</figure>
+      <figure><i style="background:#FFFFFF"></i>Blanco<small>Novia</small></figure>
+      <figure><i style="background:#E3D3BC"></i>Beige<small>Novio</small></figure>
+      <figure><i style="background:#F6C9D2"></i>Rosa baby<small>Damas</small></figure>
+      <figure><i style="background:#D4D4D6"></i>Gris claro<small>Caballeros</small></figure>
     </div>
   </div>
+
+  <img src="assets/6.jpg" alt="Juan José y Debanie Gabriela" class="photo anim-el fade-in-up" loading="lazy" style="margin-top:-40px">
+
 
   <h2 class="anim-el fade-in-up" style="font-size:2.5rem">MESA DE REGALOS</h2>
   <div class="divider anim-el fade-in-up"><i class="fa-solid fa-gift" style="font-size:.9rem"></i></div>
@@ -291,6 +326,8 @@ h2:not(.nosh){background:linear-gradient(110deg,var(--dark) 35%,var(--rose) 50%,
     <div class="fg"><textarea id="wishesText" rows="3" placeholder="Con cariño para Juan José y Debanie Gabriela..."></textarea></div>
     <button type="button" onclick="sendWishes()" class="btn" style="width:100%;padding:15px"><i class="fa-solid fa-paper-plane"></i> ENVIAR MENSAJE</button>
   </div>
+
+  <img src="assets/7.jpg" alt="Juan José y Debanie Gabriela" class="photo end anim-el fade-in-up" loading="lazy" style="margin-top:50px">
 </div>
 
 </div>
@@ -298,11 +335,23 @@ h2:not(.nosh){background:linear-gradient(110deg,var(--dark) 35%,var(--rose) 50%,
 
 <footer class="footer"><p>INVYTIA VIP DESIGN</p></footer>
 
+<div id="lightbox" onclick="closeLightbox()"><button class="lb-close" aria-label="Cerrar">&times;</button><img id="lb-img" src="" alt=""></div>
+
 <script>
 const telefonoWhatsApp = "52XXXXXXXXXX"; // ← número de la clienta con lada (sin + ni espacios)
 const $ = id => document.getElementById(id);
 const audio = $('bg-audio'), icon = $('audio-icon');
 let opened = false;
+
+function showEnvelope(){
+  const e=$('entry-screen'); e.classList.add('hide');
+  setTimeout(()=>{e.style.display='none'},1000);
+}
+function closeLightbox(){ $('lightbox').classList.remove('active') }
+document.addEventListener('click',ev=>{
+  const p=ev.target.closest('.photo'); if(!p) return;
+  $('lb-img').src=p.src; $('lightbox').classList.add('active');
+});
 
 function openInvitation(){
   if(opened) return; opened = true;
